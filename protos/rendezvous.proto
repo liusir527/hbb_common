@@ -81,6 +81,10 @@ message PunchHole {
   ControlPermissions control_permissions = 8;
   ControlledContext controlled_context = 9;
   string webrtc_sdp_offer = 10;
+  // Candidate relay servers (nearest-first from hbbs geo pick) for the client to
+  // latency-probe when it is the side initiating a relayed connection. Empty in
+  // single-relay deployments; older clients ignore unknown fields.
+  repeated string relay_servers = 11;
 }
 
 message TestNatRequest {
@@ -154,6 +158,10 @@ message PunchHoleResponse {
   int32 upnp_port = 10;
   bytes socket_addr_v6 = 11;
   string webrtc_sdp_answer = 12;
+  // Candidate relay servers (nearest-first from hbbs geo pick) for the controlling
+  // side to latency-probe before requesting a relay. Empty in single-relay
+  // deployments; older clients ignore unknown fields.
+  repeated string relay_servers = 13;
 }
 
 message ConfigUpdate {
