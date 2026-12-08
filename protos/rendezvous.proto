@@ -162,6 +162,8 @@ message PunchHoleResponse {
   // side to latency-probe before requesting a relay. Empty in single-relay
   // deployments; older clients ignore unknown fields.
   repeated string relay_servers = 13;
+  // Additional private IPv4 LAN candidates (AddrMangle encoded) from the peer.
+  repeated bytes local_addrs = 14;
 }
 
 message ConfigUpdate {
@@ -211,6 +213,7 @@ message FetchLocalAddr {
   bytes socket_addr_v6 = 3;
   ControlPermissions control_permissions = 4;
   ControlledContext controlled_context = 5;
+  string webrtc_sdp_offer = 6;
 }
 
 message LocalAddr {
@@ -220,6 +223,8 @@ message LocalAddr {
   string id = 4;
   string version = 5;
   bytes socket_addr_v6 = 6;
+  string webrtc_sdp_answer = 7;
+  repeated bytes local_addrs = 8;
 }
 
 message PeerDiscovery {
